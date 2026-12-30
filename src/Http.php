@@ -16,7 +16,7 @@ class Http
             CURLOPT_CONNECTTIMEOUT => 4,
             CURLOPT_TIMEOUT        => 8,
             CURLOPT_HTTPHEADER     => $headers,
-            CURLOPT_USERAGENT      => 'digiseller-roskassa/0.9',
+            CURLOPT_USERAGENT      => 'digiseller-roskassa/1.0',
         ];
         if ($method === 'POST') {
             $options[CURLOPT_POST] = true;

@@ -1,0 +1,30 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['7.4', '8.1', '8.4']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Syntax
+        run: docker run --rm -v "$PWD:/app" -w /app php:${{ matrix.php }}-cli sh -c "find . -name '*.php' -print0 | xargs -0 -n1 php -l"
+      - name: Tests
+        run: docker run --rm -v "$PWD:/app" -w /app php:${{ matrix.php }}-cli php tests/run.php
+  static-analysis:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: PHPStan
+        run: docker run --rm -v "$PWD:/app" -w /app ghcr.io/phpstan/phpstan:2-php8.3 analyse --no-progress

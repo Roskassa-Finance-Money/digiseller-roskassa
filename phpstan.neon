@@ -1,0 +1,15 @@
+parameters:
+    level: 6
+    phpVersion:
+        min: 70400
+        max: 80400
+    paths:
+        - src
+        - bin
+        - pay.php
+        - status.php
+        - notify.php
+        - return.php
+        - check.php
+    ignoreErrors:
+        - identifier: missingType.iterableValue

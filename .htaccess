@@ -1,0 +1,4 @@
+# Only the five endpoints are public.
+<FilesMatch "^(?!(pay|status|notify|return|check)\.php$).+$">
+    Require all denied
+</FilesMatch>

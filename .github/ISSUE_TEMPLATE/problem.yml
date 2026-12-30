@@ -1,0 +1,33 @@
+name: Problem / Проблема
+description: The module does not work as expected / Модуль не работает или работает не так
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not post keys, `config.php`, buyer emails or order numbers.
+        Не публикуйте ключи, `config.php`, почту покупателей и номера заказов.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens / Что происходит
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log lines / Строки из журнала
+      render: text
+  - type: input
+    id: env
+    attributes:
+      label: Module version, PHP, hosting / Версия модуля, PHP, хостинг
+    validations:
+      required: true
+  - type: checkboxes
+    id: safe
+    attributes:
+      label: Check / Проверка
+      options:
+        - label: There are no keys or buyer data here / Здесь нет ключей и данных покупателей
+          required: true
